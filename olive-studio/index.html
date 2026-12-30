@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body data-lang="ar">
+<meta name="robots" content="noindex,nofollow">
+<!-- رموز الدخول والواي فاي في ملف codes.js بنفس المجلد -->
+<script src="codes.js?v=1"></script>
+<title>Olive Studio Guest Guide</title>
+<meta content="cover" name="claude:viewport-fit-sides"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&amp;family=Readex+Pro:wght@400;500;600&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: taken from the unit itself: butter-cream walls, olive-green curtains, grey sofas, walnut tables, mahogany doors, sand facade. One phone column, an olive-branch band under the hero */
+:root{
+  --bg:#f7f4ea; --surface:#fffdf7; --fg:#2c2d24; --muted:#6c6c5c;
+  --palm:#4a5326; --date:#7a3b2a; --line:#e4dfcd; --chip:#ede8d8;
+  --wall:#e6e9d2; --rug:#e9e4d3; --leaf:#6f7a3a; --kilim:#5d6a2e;
+  --display:"Readex Pro","IBM Plex Sans Arabic","Noto Sans Bengali",system-ui,sans-serif;
+  --script:"Aref Ruqaa","Readex Pro",serif;
+  --body:"IBM Plex Sans Arabic","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --trellis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40' viewBox='0 0 56 40'%3E%3Cpath d='M0 20h56' stroke='black' stroke-width='1.6'/%3E%3Cellipse cx='12' cy='13' rx='7' ry='3' transform='rotate(-35 12 13)' fill='black'/%3E%3Cellipse cx='24' cy='27' rx='7' ry='3' transform='rotate(35 24 27)' fill='black'/%3E%3Cellipse cx='38' cy='13' rx='7' ry='3' transform='rotate(-35 38 13)' fill='black'/%3E%3Ccircle cx='48' cy='26' r='3.4' fill='black'/%3E%3C/svg%3E") repeat-x center/56px 40px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1d17; --surface:#25261e; --fg:#ece9dc; --muted:#a9a894; --palm:#c6cf96; --date:#d39a7f; --line:#34352a; --chip:#2d2f24; --wall:#2c3022; --rug:#302e24; --leaf:#a9b66a; --kilim:#a9b66a; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1c1d17; --surface:#25261e; --fg:#ece9dc; --muted:#a9a894; --palm:#c6cf96; --date:#d39a7f; --line:#34352a; --chip:#2d2f24; --wall:#2c3022; --rug:#302e24; --leaf:#a9b66a; --kilim:#a9b66a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.75}
+body[data-lang="ar"] [data-l]:not([data-l="ar"]){display:none!important}
+body[data-lang="en"] [data-l]:not([data-l="en"]){display:none!important}
+body[data-lang="ur"] [data-l]:not([data-l="ur"]){display:none!important}
+body[data-lang="fr"] [data-l]:not([data-l="fr"]){display:none!important}
+body[data-lang="bn"] [data-l]:not([data-l="bn"]){display:none!important}
+body[data-lang="tr"] [data-l]:not([data-l="tr"]){display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+header{padding-block:28px 20px;position:relative}
+.band{height:40px;background-color:var(--kilim);-webkit-mask:var(--trellis);mask:var(--trellis);opacity:.9}
+/* pattern token above */
+:root{--unused-trellis:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'%3E%3Cpath d='M23 2c6 0 8 6 8 9s-2 4-2 6 2 3 6 3 9 2 9 3-5 3-9 3-6 1-6 3 2 3 2 6-2 9-8 9-8-6-8-9 2-4 2-6-2-3-6-3-9-2-9-3 5-3 9-3 6-1 6-3-2-3-2-6 2-9 8-9z' fill='none' stroke='black' stroke-width='3'/%3E%3C/svg%3E") repeat-x center/46px 46px}
+.band-wrap{background:var(--rug)}
+.fact b,.fact small{color:inherit}
+.place b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--leaf);margin-inline-end:8px;vertical-align:middle}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--date)}
+.lang{border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.lang:focus-visible,.copy:focus-visible,nav a:focus-visible{outline:2px solid var(--palm);outline-offset:2px}
+h1{font-family:var(--script);font-weight:700;font-size:clamp(30px,8vw,40px);line-height:1.25;margin:18px 0 6px;color:var(--palm);text-wrap:balance}
+.lede{color:var(--muted);margin:0;max-width:60ch}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.fact small{display:block;font-size:12px;color:var(--muted);letter-spacing:.03em}
+.fact b{font-weight:600;font-size:17px;font-variant-numeric:tabular-nums}
+.fact.wide{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.copy{border:0;background:var(--palm);color:var(--surface);font:inherit;font-size:13px;padding:6px 14px;border-radius:8px;cursor:pointer}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+body[data-lang="ur"]{font-family:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif}
+body:not([data-lang="ar"]) h1{font-family:var(--display);font-weight:600}
+select.lang{appearance:none;-webkit-appearance:none;padding-inline:14px 28px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+[dir="rtl"] select.lang{background-position:15px 55%,20px 55%}
+.hero select.lang option{color:#222}
+.code-pill{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:8px 0 4px;padding:8px 12px;border-radius:10px;background:var(--wall);font-size:14px}
+.code-pill[hidden]{display:none!important}
+.code-pill span{font-size:12px;color:var(--muted)}
+.code-pill b{font-size:22px;font-weight:600;letter-spacing:.08em;white-space:nowrap;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.fact{background:var(--surface)}
+.fact.wide{background:var(--wall);border-color:transparent}
+nav a{flex:none;text-decoration:none;color:var(--fg);background:var(--chip);font-size:14px;padding:5px 13px;border-radius:999px}
+
+section{padding-block:30px 6px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-weight:500;font-size:23px;color:var(--palm);margin:0 0 12px;text-wrap:balance}
+h3{font-size:16px;font-weight:600;margin:20px 0 4px}
+p{margin:0 0 10px;max-width:62ch}
+ul{margin:0 0 10px;padding-inline-start:20px}
+li{margin-bottom:4px}
+.note{border-inline-start:3px solid var(--date);padding:8px 14px;background:var(--surface);border-radius:0 8px 8px 0;margin:14px 0;font-size:15px}
+[dir="rtl"] .note{border-radius:8px 0 0 8px}
+a{color:var(--palm)}
+
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;counter-increment:s;margin:0}
+ol.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--palm);color:var(--surface);display:grid;place-items:center;font-weight:600;font-size:15px}
+ol.steps li div{min-width:0}
+
+dl.rows{margin:0;display:grid;gap:0}
+dl.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+dl.rows dt{color:var(--fg)}
+dl.rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:end}
+
+.places{display:grid;gap:14px}
+.place b{font-weight:600}
+.place span{display:block;color:var(--muted);font-size:15px}
+
+footer{padding-block:36px 40px;color:var(--muted);font-size:14px;text-align:center}
+
+/* photo hero */
+:root{--on-photo:#fbf8f2; --shade:rgba(24,22,20,.78)}
+.hero{position:relative;overflow:hidden;background:#2a2c2e;min-height:clamp(420px,72svh,600px);display:flex;flex-direction:column}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,22,20,.45) 0%,rgba(24,22,20,0) 28%,rgba(24,22,20,0) 45%,var(--shade) 100%)}
+.hero-in{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;width:100%;padding-block:18px 26px;color:var(--on-photo)}
+.hero .brand{color:var(--on-photo);opacity:.92}
+.hero .lang{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:var(--on-photo);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.hero-copy{margin-top:auto}
+.hero h1{color:var(--on-photo);font-size:clamp(38px,11vw,58px);line-height:1.15;margin:0 0 8px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero .lede{color:var(--on-photo);opacity:.9}
+.next{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-variant-numeric:tabular-nums}
+.next i{width:7px;height:7px;border-radius:50%;background:#b9d6a3;font-style:normal}
+header.wrap{padding-block:4px 20px}
+
+/* step photos */
+ol.steps.photo li{grid-template-columns:34px minmax(0,1fr) 92px}
+ol.steps.photo img{width:92px;height:118px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+
+ol.steps.photo img,.strip img{cursor:zoom-in;transition:transform .2s}
+ol.steps.photo img:hover,.strip img:hover{transform:scale(1.03)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(14,13,12,.94);display:flex;align-items:center;justify-content:center;
+  padding:calc(56px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;cursor:default}
+.lb-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:max(12px,env(safe-area-inset-right,0px));width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.lb-open{overflow:hidden}
+@media (prefers-reduced-motion:no-preference){.lb:not([hidden]) img{animation:pop .22s ease-out}}
+@keyframes pop{from{transform:scale(.96);opacity:.4}to{transform:none;opacity:1}}
+
+.warn{display:block;margin-top:8px;padding:8px 12px;border-radius:10px;background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-fg);font-size:14px;line-height:1.6}
+.warn b{display:block;font-weight:600}
+:root{--warn-bg:#fdf1dc;--warn-line:#e9c47c;--warn-fg:#6b4a10}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn-bg:#3a2e17;--warn-line:#7a5d22;--warn-fg:#f1d79f}}
+:root[data-theme="dark"]{--warn-bg:#3a2e17;--warn-line:#7a5d22;--warn-fg:#f1d79f}
+
+/* location card */
+.loc{display:grid;grid-template-columns:118px minmax(0,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:4px 0 22px;text-decoration:none;color:var(--fg)}
+.loc img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block}
+.loc-b{padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.loc-b small{font-size:12px;color:var(--muted);letter-spacing:.03em}
+.loc-b b{font-size:16px;font-weight:600;line-height:1.5}
+.loc-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--palm);color:var(--bg);border-radius:10px;padding:10px 14px;font-weight:600;font-size:15px}
+.loc-btn svg{width:18px;height:18px;flex:none}
+.loc:hover .loc-btn,.loc:focus-visible .loc-btn{background:var(--date)}
+.loc:focus-visible{outline:2px solid var(--palm);outline-offset:2px}
+.fact.map{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--palm);color:var(--bg);border-color:var(--palm);text-decoration:none;font-weight:600;font-size:16px;padding:14px}
+.fact.map svg{width:20px;height:20px}
+
+/* gallery strip */
+.strip{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 6px}
+.strip figure{margin:0;min-width:0}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.strip figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* prayer times */
+.prayers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.pr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:center}
+.pr small{display:block;font-size:12px;color:var(--muted)}
+.pr b{font-weight:600;font-variant-numeric:tabular-nums}
+.pr.now{background:var(--palm);border-color:var(--palm);color:var(--bg)}
+.pr.now small{color:var(--bg);opacity:.8}
+.fine{font-size:13px;color:var(--muted)}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .hero>img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .hero-copy>*:nth-child(2){animation-delay:.15s}
+  .hero-copy>*:nth-child(3){animation-delay:.25s}
+  .hero-copy>*:nth-child(4){animation-delay:.35s}
+  .band{animation:weave 1.6s ease-out both}
+}
+@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:.001;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes weave{from{-webkit-mask-position:120px center;mask-position:120px center}to{-webkit-mask-position:center;mask-position:center}}
+</style>
+<div class="hero">
+<img alt="أوليف ستوديو" src="img/living.jpg"/>
+<div class="hero-in wrap">
+<div class="top">
+<span class="brand">OLIVE STUDIO · المدينة المنورة</span>
+<select aria-label="Language / اللغة" class="lang" id="langSel"><option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option><option value="fr">Français</option><option value="bn">বাংলা</option><option value="tr">Türkçe</option></select>
+</div>
+<div class="hero-copy">
+<h1><span data-l="ar">أهلاً بك في أوليف ستوديو</span><span data-l="en">Welcome to Olive Studio</span><span data-l="ur">اولیو اسٹوڈیو میں خوش آمدید</span><span data-l="fr">Bienvenue à Olive Studio</span><span data-l="bn">অলিভ স্টুডিওতে স্বাগতম</span><span data-l="tr">Olive Studio'ya hoş geldiniz</span></h1>
+<p class="lede" data-l="ar">استوديو هادئ وعصري في حي الرانوناء بالمدينة المنورة، مثالي للأزواج والمسافرين المنفردين. احفظ الصفحة عندك.</p>
+<p class="lede" data-l="en">Your calm, modern studio in Al Ranuna, Madinah, ideal for couples and solo travellers. Keep this page handy.</p><p class="lede" data-l="ur">مدینہ منورہ کے محلہ الرانوناء میں آپ کا پرسکون اور جدید اسٹوڈیو، جوڑوں اور اکیلے مسافروں کے لیے بہترین۔ یہ صفحہ محفوظ رکھیں۔</p><p class="lede" data-l="fr">Votre studio calme et moderne à Al Ranuna, Médine, idéal pour les couples et les voyageurs seuls. Gardez cette page à portée de main.</p><p class="lede" data-l="bn">মদিনার আল রানুনা এলাকায় আপনার শান্ত ও আধুনিক স্টুডিও, দম্পতি ও একা ভ্রমণকারীদের জন্য আদর্শ। পাতাটি সংরক্ষণ করে রাখুন।</p><p class="lede" data-l="tr">Medine, Al Ranuna'da çiftler ve yalnız seyahat edenler için ideal, sakin ve modern stüdyonuz. Bu sayfayı kaydedin.</p>
+<div class="next" hidden="" id="nextPrayer"><i></i><span></span></div>
+</div>
+</div>
+</div>
+<div aria-hidden="true" class="band-wrap"><div class="band"></div></div>
+<header class="wrap">
+<div class="facts">
+<div class="fact"><small data-l="ar">الدخول</small><small data-l="en">Check-in</small><small data-l="ur">چیک اِن</small><small data-l="fr">Arrivée</small><small data-l="bn">চেক-ইন</small><small data-l="tr">Giriş</small><b><span data-l="ar">5:00 م – 2:00 ص</span><span data-l="en">5:00 PM – 2:00 AM</span><span data-l="ur">شام 5:00 – رات 2:00</span><span data-l="fr">17h00 – 02h00</span><span data-l="bn">বিকেল ৫:০০ – রাত ২:০০</span><span data-l="tr">17:00 – 02:00</span></b></div>
+<div class="fact"><small data-l="ar">الخروج</small><small data-l="en">Checkout</small><small data-l="ur">چیک آؤٹ</small><small data-l="fr">Départ</small><small data-l="bn">চেক-আউট</small><small data-l="tr">Çıkış</small><b><span data-l="ar">قبل 1:00 ظهراً</span><span data-l="en">By 1:00 PM</span><span data-l="ur">دوپہر 1:00 بجے تک</span><span data-l="fr">Avant 13h00</span><span data-l="bn">দুপুর ১:০০-এর মধ্যে</span><span data-l="tr">13:00'e kadar</span></b></div>
+<div class="fact wide">
+<div><small data-l="ar">الواي فاي · <span class="wifi-name">OliveStudio_5G</span></small><small data-l="en">Wi‑Fi · <span class="wifi-name">OliveStudio_5G</span></small><small data-l="ur">وائی فائی · <span class="wifi-name">OliveStudio_5G</span></small><small data-l="fr">Wi‑Fi · <span class="wifi-name">OliveStudio_5G</span></small><small data-l="bn">ওয়াই-ফাই · <span class="wifi-name">OliveStudio_5G</span></small><small data-l="tr">Wi‑Fi · <span class="wifi-name">OliveStudio_5G</span></small><b id="wifiPass">A0557667287</b></div>
+<button class="copy" id="copyBtn" type="button"><span data-l="ar">نسخ الرمز</span><span data-l="en">Copy password</span><span data-l="ur">پاس ورڈ کاپی کریں</span><span data-l="fr">Copier le mot de passe</span><span data-l="bn">পাসওয়ার্ড কপি করুন</span><span data-l="tr">Şifreyi kopyala</span></button>
+</div>
+<a class="fact map" href="https://maps.app.goo.gl/7GN2MqTycrj1zf866" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span data-l="ar">افتح الموقع في قوقل ماب</span><span data-l="en">Open location in Google Maps</span><span data-l="ur">گوگل میپس میں لوکیشن کھولیں</span><span data-l="fr">Ouvrir l'adresse dans Google Maps</span><span data-l="bn">গুগল ম্যাপে লোকেশন খুলুন</span><span data-l="tr">Konumu Google Haritalar'da aç</span></a>
+</div>
+</header>
+<nav aria-label="Sections"><div class="wrap">
+<a href="#arrive"><span data-l="ar">الوصول</span><span data-l="en">Arrival</span><span data-l="ur">آمد</span><span data-l="fr">Arrivée</span><span data-l="bn">আগমন</span><span data-l="tr">Varış</span></a>
+<a href="#inside"><span data-l="ar">داخل الاستوديو</span><span data-l="en">The studio</span><span data-l="ur">اسٹوڈیو</span><span data-l="fr">Le studio</span><span data-l="bn">স্টুডিও</span><span data-l="tr">Stüdyo</span></a>
+<a href="#rules"><span data-l="ar">القوانين</span><span data-l="en">House rules</span><span data-l="ur">گھر کے قواعد</span><span data-l="fr">Règlement intérieur</span><span data-l="bn">বাড়ির নিয়ম</span><span data-l="tr">Ev kuralları</span></a>
+<a href="#checkout"><span data-l="ar">الخروج</span><span data-l="en">Checkout</span><span data-l="ur">چیک آؤٹ</span><span data-l="fr">Départ</span><span data-l="bn">চেক-আউট</span><span data-l="tr">Çıkış</span></a>
+<a href="#haram"><span data-l="ar">الحرم</span><span data-l="en">The Haram</span><span data-l="ur">حرم</span><span data-l="fr">Le Haram</span><span data-l="bn">হারাম শরিফ</span><span data-l="tr">Harem</span></a>
+<a href="#around"><span data-l="ar">حولك</span><span data-l="en">Around you</span><span data-l="ur">آس پاس</span><span data-l="fr">Autour de vous</span><span data-l="bn">আশেপাশে</span><span data-l="tr">Çevrede</span></a>
+<a href="#faq"><span data-l="ar">أسئلة</span><span data-l="en">FAQ</span><span data-l="ur">سوالات</span><span data-l="fr">Questions</span><span data-l="bn">প্রশ্নোত্তর</span><span data-l="tr">SSS</span></a>
+</div></nav>
+<main class="wrap">
+<section id="arrive">
+<h2><span data-l="ar">الوصول والدخول</span><span data-l="en">Getting in</span><span data-l="ur">آمد اور داخلہ</span><span data-l="fr">Comment entrer</span><span data-l="bn">আগমন ও প্রবেশ</span><span data-l="tr">Varış ve giriş</span></h2>
+<a class="loc" href="https://maps.app.goo.gl/7GN2MqTycrj1zf866" rel="noopener" target="_blank">
+<img alt="" loading="lazy" src="img/s1.jpg"/>
+<div class="loc-b">
+<small data-l="ar">الموقع</small><small data-l="en">Location</small><small data-l="ur">لوکیشن</small><small data-l="fr">Adresse</small><small data-l="bn">লোকেশন</small><small data-l="tr">Konum</small>
+<b data-l="ar">حي الرانوناء، مدخل رقم 24، استوديو رقم 4</b><b data-l="en">Al Ranuna, entrance 24, studio no. 4</b><b data-l="ur">الرانوناء، داخلہ 24، اسٹوڈیو نمبر 4</b><b data-l="fr">Al Ranuna, entrée 24, studio n° 4</b><b data-l="bn">আল রানুনা, প্রবেশপথ ২৪, স্টুডিও নং ৪</b><b data-l="tr">Al Ranuna, giriş 24, 4 numaralı stüdyo</b>
+<span class="loc-btn"><svg aria-hidden="true" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"></path></svg><span data-l="ar">افتح في قوقل ماب</span><span data-l="en">Open in Google Maps</span><span data-l="ur">گوگل میپس میں کھولیں</span><span data-l="fr">Ouvrir dans Google Maps</span><span data-l="bn">গুগল ম্যাপে খুলুন</span><span data-l="tr">Google Haritalar'da aç</span></span>
+</div>
+</a>
+<p data-l="ar">الدخول ذاتي بالكامل، تقدر توصل أي وقت بين 5 العصر و2 الفجر.</p>
+<p data-l="en">Fully self check-in, any time between 5 PM and 2 AM.</p><p data-l="ur">مکمل طور پر خود سے چیک اِن، شام 5 سے رات 2 بجے تک کسی بھی وقت۔</p><p data-l="fr">Arrivée entièrement autonome, à tout moment entre 17h et 2h.</p><p data-l="bn">পুরোপুরি নিজে নিজে চেক-ইন, বিকেল ৫টা থেকে রাত ২টার মধ্যে যেকোনো সময়।</p><p data-l="tr">Tamamen kendi kendine giriş, 17:00 ile 02:00 arasında istediğiniz saatte.</p>
+<ol class="steps photo">
+<li><div data-l="ar"><b>المبنى</b><br/>مبنى بواجهة رملية وشبابيك بنقوش حجرية.</div><div data-l="en"><b>The building</b><br/>A sand-coloured building with carved stone window screens.</div><div data-l="ur"><b>عمارت</b><br/>ریتلے رنگ کی عمارت جس کی کھڑکیوں پر نقش دار پتھر کی جالیاں ہیں۔</div><div data-l="fr"><b>Le bâtiment</b><br/>Un immeuble couleur sable aux fenêtres ornées de moucharabiehs en pierre.</div><div data-l="bn"><b>ভবন</b><br/>বালু রঙের ভবন, জানালায় খোদাই করা পাথরের জালি।</div><div data-l="tr"><b>Bina</b><br/>Pencerelerinde oymalı taş paravanlar olan kum renkli bir bina.</div><img alt="المبنى" loading="lazy" src="img/s1.jpg"/></li>
+<li><div data-l="ar"><b>المدخل رقم 24</b><br/>الرقم 24 مكتوب فوق الباب الحديدي المنقوش.</div><div data-l="en"><b>Entrance no. 24</b><br/>The number 24 is above the patterned metal gate.</div><div data-l="ur"><b>داخلہ نمبر 24</b><br/>نمبر 24 نقش دار دھاتی دروازے کے اوپر لکھا ہے۔</div><div data-l="fr"><b>Entrée n° 24</b><br/>Le numéro 24 est au-dessus du portail métallique ajouré.</div><div data-l="bn"><b>প্রবেশপথ নং ২৪</b><br/>নকশা করা ধাতব গেটের উপরে ২৪ নম্বর লেখা।</div><div data-l="tr"><b>Giriş no. 24</b><br/>24 numarası desenli metal kapının üstünde.</div><img alt="المدخل رقم 24" loading="lazy" src="img/s2.jpg"/></li>
+<li><div data-l="ar"><b>الممر</b><br/>امشِ في الممر لين آخره.</div><div data-l="en"><b>The passage</b><br/>Walk down the passage to the end.</div><div data-l="ur"><b>گزرگاہ</b><br/>گزرگاہ میں آخر تک چلیں۔</div><div data-l="fr"><b>Le passage</b><br/>Suivez le passage jusqu'au bout.</div><div data-l="bn"><b>গলিপথ</b><br/>গলিপথ ধরে শেষ পর্যন্ত হাঁটুন।</div><div data-l="tr"><b>Geçit</b><br/>Geçidin sonuna kadar yürüyün.</div><img alt="الممر" loading="lazy" src="img/s3.jpg"/></li>
+<li><div data-l="ar"><b>مدخل العمارة</b><br/>ادخل من الباب المنقوش.</div><div data-l="en"><b>Building entrance</b><br/>Go in through the patterned door.</div><div data-l="ur"><b>عمارت کا داخلہ</b><br/>نقش دار دروازے سے اندر جائیں۔</div><div data-l="fr"><b>Entrée de l'immeuble</b><br/>Entrez par la porte ajourée.</div><div data-l="bn"><b>ভবনের প্রবেশপথ</b><br/>নকশা করা দরজা দিয়ে ভেতরে যান।</div><div data-l="tr"><b>Bina girişi</b><br/>Desenli kapıdan içeri girin.</div><img alt="مدخل العمارة" loading="lazy" src="img/s4.jpg"/></li>
+<li><div data-l="ar"><b>المصعد</b><br/>استخدم المصعد.</div><div data-l="en"><b>The lift</b><br/>Take the lift.</div><div data-l="ur"><b>لفٹ</b><br/>لفٹ استعمال کریں۔</div><div data-l="fr"><b>L'ascenseur</b><br/>Prenez l'ascenseur.</div><div data-l="bn"><b>লিফট</b><br/>লিফট ব্যবহার করুন।</div><div data-l="tr"><b>Asansör</b><br/>Asansöre binin.</div><img alt="المصعد" loading="lazy" src="img/s5.jpg"/></li>
+<li><div data-l="ar"><b>الدور الأول</b><br/>اضغط زر 1.</div><div data-l="en"><b>First floor</b><br/>Press button 1.</div><div data-l="ur"><b>پہلی منزل</b><br/>بٹن 1 دبائیں۔</div><div data-l="fr"><b>Premier étage</b><br/>Appuyez sur le bouton 1.</div><div data-l="bn"><b>প্রথম তলা</b><br/>১ নম্বর বোতাম চাপুন।</div><div data-l="tr"><b>Birinci kat</b><br/>1 düğmesine basın.</div><img alt="أزرار المصعد" loading="lazy" src="img/s6.jpg"/></li>
+<li><div data-l="ar"><b>باب الاستوديو رقم 4</b><br/>الباب على اليمين، ورقمه 4.</div><div data-l="en"><b>Studio door no. 4</b><br/>The door on the right, numbered 4.</div><div data-l="ur"><b>اسٹوڈیو کا دروازہ نمبر 4</b><br/>دائیں طرف والا دروازہ، جس پر 4 لکھا ہے۔</div><div data-l="fr"><b>Porte du studio n° 4</b><br/>La porte de droite, numérotée 4.</div><div data-l="bn"><b>স্টুডিওর দরজা নং ৪</b><br/>ডান দিকের দরজা, নম্বর ৪।</div><div data-l="tr"><b>4 numaralı stüdyo kapısı</b><br/>Sağdaki, üzerinde 4 yazan kapı.</div><img alt="باب الاستوديو" loading="lazy" src="img/s7.jpg"/></li>
+<li><div data-l="ar"><b>القفل الذكي</b><br/>أدخل الرمز على لوحة الأرقام ثم اضغط #. وأهلاً بك 🫒<span class="code-pill" data-code="lock" data-lang="ar" hidden=""></span></div><div data-l="en"><b>Smart lock</b><br/>Enter the code on the keypad, then press #. Welcome 🫒<span class="code-pill" data-code="lock" data-lang="en" hidden=""></span></div><div data-l="ur"><b>اسمارٹ لاک</b><br/>کی پیڈ پر کوڈ درج کریں پھر # دبائیں۔ خوش آمدید 🫒<span class="code-pill" data-code="lock" data-lang="ur" hidden=""></span></div><div data-l="fr"><b>Serrure connectée</b><br/>Tapez le code sur le clavier puis appuyez sur #. Bienvenue 🫒<span class="code-pill" data-code="lock" data-lang="fr" hidden=""></span></div><div data-l="bn"><b>স্মার্ট লক</b><br/>কিপ্যাডে কোড দিন, তারপর # চাপুন। স্বাগতম 🫒<span class="code-pill" data-code="lock" data-lang="bn" hidden=""></span></div><div data-l="tr"><b>Akıllı kilit</b><br/>Tuş takımına kodu girin, sonra #'ye basın. Hoş geldiniz 🫒<span class="code-pill" data-code="lock" data-lang="tr" hidden=""></span></div><img alt="القفل الذكي" loading="lazy" src="img/s8.jpg"/></li>
+</ol>
+<div class="note codes-note" data-l="ar">🔐 سيتم تزويدكم برمز القفل الذكي وقت وصولكم.</div>
+<div class="note codes-note" data-l="en">🔐 You will receive the smart lock code when you arrive.</div><div class="note codes-note" data-l="ur">🔐 اسمارٹ لاک کا کوڈ آپ کی آمد پر بھیج دیا جائے گا۔</div><div class="note codes-note" data-l="fr">🔐 Le code de la serrure vous sera envoyé à votre arrivée.</div><div class="note codes-note" data-l="bn">🔐 স্মার্ট লকের কোড আপনার আগমনের সময় পাঠানো হবে।</div><div class="note codes-note" data-l="tr">🔐 Akıllı kilit kodu varışınızda size iletilecek.</div>
+<h3><span data-l="ar">المواقف</span><span data-l="en">Parking</span><span data-l="ur">پارکنگ</span><span data-l="fr">Stationnement</span><span data-l="bn">পার্কিং</span><span data-l="tr">Otopark</span></h3>
+<p data-l="ar">مواقف مجانية قدام المبنى وفي الشارع.</p>
+<p data-l="en">Free parking in front of the building and on the street.</p><p data-l="ur">عمارت کے سامنے اور گلی میں مفت پارکنگ۔</p><p data-l="fr">Stationnement gratuit devant l'immeuble et dans la rue.</p><p data-l="bn">ভবনের সামনে ও রাস্তায় বিনামূল্যে পার্কিং।</p><p data-l="tr">Binanın önünde ve sokakta ücretsiz park yeri.</p>
+</section>
+<section id="inside">
+<h2><span data-l="ar">داخل الاستوديو</span><span data-l="en">The studio</span><span data-l="ur">اسٹوڈیو</span><span data-l="fr">Le studio</span><span data-l="bn">স্টুডিও</span><span data-l="tr">Stüdyo</span></h2>
+<p data-l="ar">استوديو بسرير كنق، وجلسة فيها كنبة، ومطبخ صغير مجهز، وحمام. يتسع لـ3 ضيوف.</p>
+<p data-l="en">A studio with a king bed, a sitting area with a sofa, an equipped kitchenette and a bathroom. Sleeps up to 3 guests.</p><p data-l="ur">کنگ بیڈ والا اسٹوڈیو، صوفے کے ساتھ بیٹھنے کی جگہ، لیس چھوٹا کچن اور باتھ روم۔ 3 مہمانوں تک کی گنجائش۔</p><p data-l="fr">Un studio avec lit king size, un coin salon avec canapé, une kitchenette équipée et une salle de bain. Jusqu'à 3 personnes.</p><p data-l="bn">কিং বেডসহ স্টুডিও, সোফাসহ বসার জায়গা, সজ্জিত ছোট রান্নাঘর ও বাথরুম। সর্বোচ্চ ৩ জন অতিথি।</p><p data-l="tr">King yataklı stüdyo, kanepeli oturma alanı, donanımlı mini mutfak ve banyo. En fazla 3 misafir.</p>
+<div class="strip">
+<figure><img alt="الاستوديو والسرير" loading="lazy" src="img/studio.jpg"/><figcaption><span data-l="ar">الاستوديو والسرير</span><span data-l="en">The studio and bed</span><span data-l="ur">اسٹوڈیو اور بستر</span><span data-l="fr">Le studio et le lit</span><span data-l="bn">স্টুডিও ও খাট</span><span data-l="tr">Stüdyo ve yatak</span></figcaption></figure>
+<figure><img alt="الجلسة" loading="lazy" src="img/sofa.jpg"/><figcaption><span data-l="ar">الجلسة</span><span data-l="en">Sitting area</span><span data-l="ur">بیٹھنے کی جگہ</span><span data-l="fr">Coin salon</span><span data-l="bn">বসার জায়গা</span><span data-l="tr">Oturma alanı</span></figcaption></figure>
+</div>
+<h3><span data-l="ar">المطبخ والقهوة</span><span data-l="en">Kitchenette and coffee</span><span data-l="ur">کچن اور کافی</span><span data-l="fr">Kitchenette et café</span><span data-l="bn">রান্নাঘর ও কফি</span><span data-l="tr">Mutfak ve kahve</span></h3>
+<p data-l="ar">مطبخ صغير مجهز فيه مايكرويف وثلاجة صغيرة وفريزر وغلاية، وماكينة قهوة كبسولات. قهوة الكبسولات والشاي ضيافة منا ☕</p>
+<p data-l="en">An equipped kitchenette with a microwave, mini fridge, freezer and kettle, plus a capsule coffee machine. Capsule coffee and tea are on us.</p><p data-l="ur">لیس چھوٹا کچن جس میں مائیکروویو، چھوٹا فریج، فریزر اور کیتلی ہے، ساتھ میں کیپسول کافی مشین۔ کیپسول کافی اور چائے ہماری طرف سے مہمان نوازی ہے۔</p><p data-l="fr">Une kitchenette équipée avec micro-ondes, mini-réfrigérateur, congélateur et bouilloire, ainsi qu'une machine à café à capsules. Café en capsules et thé offerts.</p><p data-l="bn">সজ্জিত ছোট রান্নাঘরে মাইক্রোওয়েভ, মিনি ফ্রিজ, ফ্রিজার ও কেটলি, সাথে ক্যাপসুল কফি মেশিন। ক্যাপসুল কফি ও চা আমাদের পক্ষ থেকে।</p><p data-l="tr">Mikrodalga, mini buzdolabı, dondurucu ve su ısıtıcılı donanımlı mini mutfak ile kapsül kahve makinesi. Kapsül kahve ve çay bizden ikram.</p>
+<h3><span data-l="ar">الغسيل والكوي</span><span data-l="en">Laundry and ironing</span><span data-l="ur">کپڑے دھونا اور استری</span><span data-l="fr">Linge et repassage</span><span data-l="bn">কাপড় ধোয়া ও ইস্ত্রি</span><span data-l="tr">Çamaşır ve ütü</span></h3>
+<p data-l="ar">غسالة ونشافة، ومكواة.</p>
+<p data-l="en">A washer and dryer, plus an iron.</p><p data-l="ur">واشنگ مشین اور ڈرائر، ساتھ میں استری۔</p><p data-l="fr">Un lave-linge et un sèche-linge, ainsi qu'un fer à repasser.</p><p data-l="bn">ওয়াশিং মেশিন ও ড্রায়ার, সাথে ইস্ত্রি।</p><p data-l="tr">Çamaşır ve kurutma makinesi, ayrıca ütü.</p>
+<h3><span data-l="ar">التكييف والتدفئة</span><span data-l="en">Cooling and heating</span><span data-l="ur">ٹھنڈک اور گرمائش</span><span data-l="fr">Climatisation et chauffage</span><span data-l="bn">এসি ও হিটার</span><span data-l="tr">Klima ve ısıtma</span></h3>
+<p data-l="ar">مكيف وتدفئة للشتاء، وستائر معتمة. نرجو إطفاء المكيف إذا طلعت.</p>
+<p data-l="en">Air conditioning, heating for winter and blackout curtains. Please switch the AC off when you go out.</p><p data-l="ur">اے سی، سردیوں کے لیے ہیٹنگ اور روشنی روکنے والے پردے۔ باہر جاتے وقت اے سی بند کر دیں۔</p><p data-l="fr">Climatisation, chauffage pour l'hiver et rideaux occultants. Merci d'éteindre la climatisation en sortant.</p><p data-l="bn">এসি, শীতের জন্য হিটিং ও আলো-আটকানো পর্দা। বাইরে গেলে এসি বন্ধ করে দিন।</p><p data-l="tr">Klima, kış için ısıtma ve karartma perdeleri var. Dışarı çıkarken klimayı kapatın lütfen.</p>
+<h3><span data-l="ar">متوفر لك</span><span data-l="en">Provided for you</span><span data-l="ur">آپ کے لیے دستیاب</span><span data-l="fr">À votre disposition</span><span data-l="bn">আপনার জন্য রয়েছে</span><span data-l="tr">Sizin için hazır</span></h3>
+<p data-l="ar">تلفزيون ذكي، مكتب للشغل، مجفف شعر، شامبو وشاور جل، مناشف وشراشف، ومكنسة.</p>
+<p data-l="en">Smart TV, a workspace, hair dryer, shampoo and shower gel, towels and bed linen, and a vacuum.</p><p data-l="ur">اسمارٹ ٹی وی، کام کی جگہ، ہیئر ڈرائر، شیمپو اور شاور جیل، تولیے اور بستر کی چادریں، اور ویکیوم۔</p><p data-l="fr">Smart TV, espace de travail, sèche-cheveux, shampooing et gel douche, serviettes et linge de lit, et aspirateur.</p><p data-l="bn">স্মার্ট টিভি, কাজের জায়গা, হেয়ার ড্রায়ার, শ্যাম্পু ও শাওয়ার জেল, তোয়ালে ও বিছানার চাদর, আর ভ্যাকুয়াম।</p><p data-l="tr">Akıllı TV, çalışma alanı, saç kurutma makinesi, şampuan ve duş jeli, havlu ve nevresim, elektrikli süpürge.</p>
+</section>
+<section id="rules">
+<h2><span data-l="ar">قوانين السكن</span><span data-l="en">House rules</span><span data-l="ur">گھر کے قواعد</span><span data-l="fr">Règlement intérieur</span><span data-l="bn">বাড়ির নিয়ম</span><span data-l="tr">Ev kuralları</span></h2>
+<ul data-l="ar">
+<li>الحد الأقصى 3 ضيوف.</li>
+<li>ممنوع التدخين والحفلات. مسموح بحيوان أليف واحد كحد أقصى.</li>
+<li>أوقات الهدوء من 10 الليل إلى 6 الصبح. العمارة فيها جيران، وأي إزعاج قد يؤدي لإلغاء الحجز وإخلاء الوحدة بدون استرداد.</li>
+<li>حافظ على المكان كأنه بيتك، ولا تترك بقايا أكل خارج سلة النفايات.</li>
+<li>فيه كاميرا خارجية فقط، ولا توجد كاميرات داخل الاستوديو.</li>
+</ul>
+<ul data-l="en">
+<li>Maximum 3 guests.</li>
+<li>No smoking and no parties. One pet at most is allowed.</li>
+<li>Quiet hours are 10 PM to 6 AM. The building has neighbours; disturbances may lead to cancellation and eviction without refund.</li>
+<li>Treat the place like your own home and keep food waste in the bin.</li>
+<li>There is an exterior camera only. There are no cameras inside the studio.</li>
+</ul><ul data-l="ur"><li>زیادہ سے زیادہ 3 مہمان۔</li><li>سگریٹ نوشی اور پارٹیاں منع ہیں۔ زیادہ سے زیادہ ایک پالتو جانور کی اجازت ہے۔</li><li>رات 10 سے صبح 6 بجے تک خاموشی کا وقت۔ عمارت میں پڑوسی رہتے ہیں؛ شور شرابے پر بکنگ بغیر رقم واپسی کے منسوخ اور یونٹ خالی کرایا جا سکتا ہے۔</li><li>جگہ کو اپنا گھر سمجھیں اور کھانے کا کچرا ڈبے میں ڈالیں۔</li><li>صرف بیرونی کیمرہ ہے، اسٹوڈیو کے اندر کوئی کیمرہ نہیں۔</li></ul><ul data-l="fr"><li>3 personnes maximum.</li><li>Interdit de fumer, pas de fêtes. Un animal maximum est accepté.</li><li>Silence de 22h à 6h. L'immeuble a des voisins ; tout tapage peut entraîner l'annulation et l'expulsion sans remboursement.</li><li>Prenez soin du logement comme du vôtre et jetez les restes de nourriture à la poubelle.</li><li>Une caméra extérieure uniquement, aucune caméra dans le studio.</li></ul><ul data-l="bn"><li>সর্বোচ্চ ৩ জন অতিথি।</li><li>ধূমপান ও পার্টি নিষেধ। সর্বোচ্চ একটি পোষা প্রাণী রাখা যাবে।</li><li>রাত ১০টা থেকে ভোর ৬টা পর্যন্ত নীরবতার সময়। ভবনে প্রতিবেশীরা থাকেন; শব্দ-গোলমালে টাকা ফেরত ছাড়াই বুকিং বাতিল ও ঘর খালি করানো হতে পারে।</li><li>জায়গাটিকে নিজের ঘরের মতো যত্ন করুন, খাবারের উচ্ছিষ্ট ঝুড়িতে ফেলুন।</li><li>শুধু বাইরের ক্যামেরা আছে, স্টুডিওর ভেতরে কোনো ক্যামেরা নেই।</li></ul><ul data-l="tr"><li>En fazla 3 misafir.</li><li>Sigara ve parti yasaktır. En fazla bir evcil hayvana izin verilir.</li><li>Gece 22:00 ile sabah 06:00 arası sessizlik saatleri. Binada komşular var; rahatsızlık iadesiz iptal ve tahliyeye yol açabilir.</li><li>Evi kendi eviniz gibi koruyun, yemek artıklarını çöpe atın.</li><li>Yalnızca dış kamera var, stüdyonun içinde kamera yok.</li></ul>
+<h3><span data-l="ar">خدمات ورسوم</span><span data-l="en">Services and fees</span><span data-l="ur">خدمات اور فیس</span><span data-l="fr">Services et frais</span><span data-l="bn">সেবা ও ফি</span><span data-l="tr">Hizmetler ve ücretler</span></h3>
+<dl class="rows">
+<div><dt data-l="ar">تنظيف أثناء الإقامة (بعد 5 م)</dt><dt data-l="en">Mid-stay cleaning (after 5 PM)</dt><dt data-l="ur">قیام کے دوران صفائی (شام 5 کے بعد)</dt><dt data-l="fr">Ménage pendant le séjour (après 17h)</dt><dt data-l="bn">থাকার সময় পরিষ্কার (বিকেল ৫টার পর)</dt><dt data-l="tr">Konaklama sırasında temizlik (17:00'den sonra)</dt><dd><span data-l="ar">39 ريال</span><span data-l="en">39 SAR</span><span data-l="ur">39 ریال</span><span data-l="fr">39 SAR</span><span data-l="bn">৩৯ রিয়াল</span><span data-l="tr">39 SAR</span></dd></div>
+<div><dt data-l="ar">تأخير الخروج بدون تنسيق</dt><dt data-l="en">Late checkout without notice</dt><dt data-l="ur">بغیر اطلاع دیر سے چیک آؤٹ</dt><dt data-l="fr">Départ tardif sans prévenir</dt><dt data-l="bn">না জানিয়ে দেরিতে চেক-আউট</dt><dt data-l="tr">Haber vermeden geç çıkış</dt><dd><span data-l="ar">48 ريال / ساعة</span><span data-l="en">48 SAR / hour</span><span data-l="ur">48 ریال / گھنٹہ</span><span data-l="fr">48 SAR / heure</span><span data-l="bn">ঘণ্টায় ৪৮ রিয়াল</span><span data-l="tr">48 SAR / saat</span></dd></div>
+</dl>
+</section>
+<section id="checkout">
+<h2><span data-l="ar">قبل ما تطلع</span><span data-l="en">Before you leave</span><span data-l="ur">جانے سے پہلے</span><span data-l="fr">Avant de partir</span><span data-l="bn">যাওয়ার আগে</span><span data-l="tr">Ayrılmadan önce</span></h2>
+<p data-l="ar">الخروج قبل الساعة <b>1:00 ظهراً</b>. تحتاج تمديد؟ راسلنا قبلها، والتمديد ممكن حتى الساعة 2 ظهراً كحد أقصى حسب التوفر.</p>
+<p data-l="en">Checkout is by <b>1:00 PM</b>. Need longer? Message us beforehand; extensions are possible until 2 PM at most, subject to availability.</p><p data-l="ur">چیک آؤٹ دوپہر <b>1:00 بجے</b> تک۔ مزید وقت چاہیے؟ پہلے سے پیغام بھیجیں؛ دستیابی کے مطابق زیادہ سے زیادہ دوپہر 2 بجے تک توسیع ممکن ہے۔</p><p data-l="fr">Départ avant <b>13h00</b>. Besoin de plus de temps ? Prévenez-nous à l'avance ; une prolongation jusqu'à 14h maximum est possible selon disponibilité.</p><p data-l="bn">চেক-আউট দুপুর <b>১:০০টার</b> মধ্যে। আরও সময় লাগবে? আগে মেসেজ করুন; সুযোগ থাকলে সর্বোচ্চ দুপুর ২টা পর্যন্ত বাড়ানো যায়।</p><p data-l="tr">Çıkış saati <b>13:00</b>. Daha fazla zaman mı lazım? Önceden mesaj atın; müsaitliğe göre en geç 14:00'e kadar uzatılabilir.</p>
+<ol class="steps">
+<li><div data-l="ar">اجمع المناشف المستعملة في مكان واحد.</div><div data-l="en">Gather the used towels in one place.</div><div data-l="ur">استعمال شدہ تولیے ایک جگہ جمع کر دیں۔</div><div data-l="fr">Rassemblez les serviettes utilisées au même endroit.</div><div data-l="bn">ব্যবহৃত তোয়ালে এক জায়গায় জড়ো করুন।</div><div data-l="tr">Kullanılmış havluları bir yerde toplayın.</div></li>
+<li><div data-l="ar">اجمع النفايات وحطها في السلة اللي جنب باب الاستوديو.</div><div data-l="en">Put the trash in the bin next to the studio door.</div><div data-l="ur">کچرا اسٹوڈیو کے دروازے کے ساتھ والے ڈبے میں ڈال دیں۔</div><div data-l="fr">Jetez les déchets dans la poubelle à côté de la porte du studio.</div><div data-l="bn">ময়লা স্টুডিওর দরজার পাশের ঝুড়িতে ফেলুন।</div><div data-l="tr">Çöpü stüdyo kapısının yanındaki kovaya atın.</div></li>
+<li><div data-l="ar">أطفئ المكيفات والأنوار وكل الأجهزة.</div><div data-l="en">Switch off the ACs, lights and all appliances.</div><div data-l="ur">اے سی، لائٹس اور تمام آلات بند کر دیں۔</div><div data-l="fr">Éteignez la climatisation, les lumières et tous les appareils.</div><div data-l="bn">এসি, লাইট ও সব যন্ত্র বন্ধ করুন।</div><div data-l="tr">Klimaları, ışıkları ve tüm cihazları kapatın.</div></li>
+<li><div data-l="ar">سكّر باب الاستوديو زين وتأكد إن القفل قفل.</div><div data-l="en">Close the studio door firmly and make sure it locks.</div><div data-l="ur">اسٹوڈیو کا دروازہ اچھی طرح بند کریں اور یقینی بنائیں کہ تالا لگ گیا۔</div><div data-l="fr">Fermez bien la porte du studio et vérifiez qu'elle est verrouillée.</div><div data-l="bn">স্টুডিওর দরজা ভালো করে বন্ধ করুন এবং তালা লেগেছে কিনা দেখে নিন।</div><div data-l="tr">Stüdyo kapısını sıkıca kapatın ve kilitlendiğinden emin olun.</div></li>
+</ol>
+</section>
+<section id="haram">
+<h2><span data-l="ar">المسجد النبوي</span><span data-l="en">Al-Masjid an-Nabawi</span><span data-l="ur">مسجد نبوی شریف</span><span data-l="fr">Al-Masjid an-Nabawi</span><span data-l="bn">মসজিদে নববি</span><span data-l="tr">Mescid-i Nebevi</span></h2>
+<p data-l="ar">فيه موقف باص قريب يوصلك للحرم، وأوبر وكريم متوفرة طول اليوم. وحولك مطاعم ومقاهي وخدمات يومية على مسافة مشي.</p>
+<p data-l="en">A nearby bus stop takes you to the Haram, and Uber and Careem run around the clock. Restaurants, cafés and daily services are within walking distance.</p><p data-l="ur">قریبی بس اسٹاپ سے حرم جا سکتے ہیں، اور اوبر اور کریم ہر وقت دستیاب ہیں۔ ریسٹورنٹ، کیفے اور روزمرہ کی سہولیات پیدل فاصلے پر ہیں۔</p><p data-l="fr">Un arrêt de bus proche vous mène au Haram, et Uber et Careem circulent jour et nuit. Restaurants, cafés et commerces sont accessibles à pied.</p><p data-l="bn">কাছের বাস স্টপ থেকে হারামে যাওয়া যায়, আর উবার ও কারিম সবসময় পাওয়া যায়। রেস্তোরাঁ, ক্যাফে ও দৈনন্দিন সেবা হাঁটা দূরত্বে।</p><p data-l="tr">Yakındaki otobüs durağı sizi Harem'e götürür; Uber ve Careem günün her saati var. Restoranlar, kafeler ve günlük hizmetler yürüme mesafesinde.</p>
+<h3><span data-l="ar">مواقيت الصلاة اليوم</span><span data-l="en">Today's prayer times</span><span data-l="ur">آج کے اوقاتِ نماز</span><span data-l="fr">Horaires de prière du jour</span><span data-l="bn">আজকের নামাজের সময়</span><span data-l="tr">Bugünün namaz vakitleri</span></h3>
+<div class="prayers" id="prayers"></div>
+<p class="fine" data-l="ar">محسوبة تقريبياً لتوقيت المدينة المنورة (أم القرى). في رمضان العشاء متأخر نص ساعة.</p>
+<p class="fine" data-l="en">Approximate times for Madinah (Umm al-Qura). In Ramadan, Isha is 30 minutes later.</p><p class="fine" data-l="ur">مدینہ منورہ کے لیے تخمینی اوقات (ام القریٰ)۔ رمضان میں عشاء آدھا گھنٹہ دیر سے ہوتی ہے۔</p><p class="fine" data-l="fr">Horaires approximatifs pour Médine (Umm al-Qura). Pendant le Ramadan, Isha est 30 minutes plus tard.</p><p class="fine" data-l="bn">মদিনার আনুমানিক সময় (উম্মুল কুরা)। রমজানে এশা আধা ঘণ্টা পরে।</p><p class="fine" data-l="tr">Medine için yaklaşık vakitler (Ümmü'l-Kurâ). Ramazan'da yatsı 30 dakika sonradır.</p>
+<ul data-l="ar">
+<li>احفظ رقم الباب اللي دخلت منه، لأن الأبواب كثيرة ومتشابهة.</li>
+<li>يوم الجمعة والصلوات الكبيرة: اطلع بدري بساعة على الأقل، والمواقف القريبة تمتلئ بسرعة.</li>
+</ul>
+<ul data-l="en">
+<li>Note the gate number you entered from; the gates look alike.</li>
+<li>On Fridays and for busy prayers, leave at least an hour early. Nearby parking fills fast.</li>
+</ul><ul data-l="ur"><li>جس دروازے سے داخل ہوئے اس کا نمبر یاد رکھیں، دروازے ایک جیسے لگتے ہیں۔</li><li>جمعہ اور رش والی نمازوں کے لیے کم از کم ایک گھنٹہ پہلے نکلیں، قریبی پارکنگ جلد بھر جاتی ہے۔</li></ul><ul data-l="fr"><li>Notez le numéro de la porte par laquelle vous êtes entré : elles se ressemblent toutes.</li><li>Le vendredi et aux prières chargées, partez au moins une heure avant. Les parkings proches se remplissent vite.</li></ul><ul data-l="bn"><li>যে গেট দিয়ে ঢুকলেন তার নম্বর মনে রাখুন, গেটগুলো দেখতে একরকম।</li><li>জুমা ও ভিড়ের নামাজে অন্তত এক ঘণ্টা আগে বের হন, কাছের পার্কিং দ্রুত ভরে যায়।</li></ul><ul data-l="tr"><li>Girdiğiniz kapının numarasını not edin, kapılar birbirine benzer.</li><li>Cuma günleri ve kalabalık namazlarda en az bir saat erken çıkın, yakın otoparklar çabuk dolar.</li></ul>
+<div class="note" data-l="ar"><b>الروضة الشريفة:</b> الدخول بتصريح مجاني من تطبيق <b>نُسُك</b>. احجز أول ما توصل. إذا ما لقيت موعد، روح قريب من الروضة أو قريب من الحرم، وحدّث التطبيق كل شوي لين تلقى موعد بإذن الله.</div>
+<div class="note" data-l="en"><b>Al-Rawdah:</b> entry needs a free permit from the <b>Nusuk</b> app. Book as soon as you arrive. If no slot is available, head close to the Rawdah or the Haram and keep refreshing the app until a slot opens, God willing.</div><div class="note" data-l="ur"><b>ریاض الجنہ:</b> داخلے کے لیے <b>نُسُک</b> ایپ سے مفت اجازت نامہ ضروری ہے۔ پہنچتے ہی بک کریں۔ اگر وقت نہ ملے تو روضہ یا حرم کے قریب جائیں اور ایپ بار بار ریفریش کریں یہاں تک کہ وقت مل جائے، ان شاء اللہ۔</div><div class="note" data-l="fr"><b>Al-Rawdah :</b> l'accès demande un permis gratuit via l'application <b>Nusuk</b>. Réservez dès votre arrivée. Si aucun créneau n'est libre, rapprochez-vous de la Rawdah ou du Haram et actualisez l'application jusqu'à ce qu'un créneau s'ouvre, in cha Allah.</div><div class="note" data-l="bn"><b>রিয়াজুল জান্নাহ:</b> প্রবেশে <b>নুসুক</b> অ্যাপ থেকে বিনামূল্যে অনুমতি লাগে। পৌঁছেই বুক করুন। সময় না পেলে রওজা বা হারামের কাছে যান এবং সময় না পাওয়া পর্যন্ত অ্যাপ বারবার রিফ্রেশ করুন, ইনশাআল্লাহ।</div><div class="note" data-l="tr"><b>Ravza:</b> giriş için <b>Nusuk</b> uygulamasından ücretsiz izin gerekir. Varır varmaz rezervasyon yapın. Boş saat yoksa Ravza'ya ya da Harem'e yakın bir yere gidin ve yer açılana kadar uygulamayı yenileyin, inşallah.</div>
+</section>
+<section id="around">
+<h2><span data-l="ar">أماكن ننصح فيها</span><span data-l="en">Places we recommend</span><span data-l="ur">ہمارے تجویز کردہ مقامات</span><span data-l="fr">Nos lieux recommandés</span><span data-l="bn">আমাদের পছন্দের জায়গা</span><span data-l="tr">Önerdiğimiz yerler</span></h2>
+<div class="places">
+<div class="place"><b>مسجد قباء · Quba Mosque</b><span data-l="ar">أول مسجد في الإسلام. توضّأ في البيت قبل ما تطلع، وزُره الصبح أو بعد العصر.</span><span data-l="en">The first mosque in Islam. Make wudu at home before you go; mornings or after Asr are best.</span><span data-l="ur">اسلام کی پہلی مسجد۔ نکلنے سے پہلے گھر پر وضو کر لیں؛ صبح یا عصر کے بعد بہترین وقت۔</span><span data-l="fr">La première mosquée de l'islam. Faites vos ablutions avant de partir ; le matin ou après Asr, c'est idéal.</span><span data-l="bn">ইসলামের প্রথম মসজিদ। বের হওয়ার আগে ঘরে অজু করে নিন; সকালে বা আসরের পর যাওয়া ভালো।</span><span data-l="tr">İslam'ın ilk mescidi. Çıkmadan evde abdest alın; sabah ya da ikindiden sonra en iyisi.</span></div>
+<div class="place"><b>جادة قباء · Quba Avenue</b><span data-l="ar">ممشى مظلل بين الحرم وقباء فيه مقاهي ومحلات. أحلى وقت بعد المغرب.</span><span data-l="en">A shaded walkway between the Haram and Quba with cafés and shops. Lovely after Maghrib.</span><span data-l="ur">حرم اور قباء کے درمیان سایہ دار پیدل راستہ، کیفے اور دکانوں کے ساتھ۔ مغرب کے بعد بہت خوبصورت۔</span><span data-l="fr">Une promenade ombragée entre le Haram et Quba, avec cafés et boutiques. Très agréable après Maghrib.</span><span data-l="bn">হারাম আর কুবার মাঝে ছায়াঘেরা হাঁটার পথ, ক্যাফে ও দোকানসহ। মাগরিবের পর দারুণ লাগে।</span><span data-l="tr">Harem ile Kuba arasında kafeleri ve dükkânları olan gölgeli bir yürüyüş yolu. Akşamdan sonra çok güzel.</span></div>
+<div class="place"><b>جبل أُحد · Mount Uhud</b><span data-l="ar">موقع الغزوة ومقبرة الشهداء. بعد الفجر أو قبل المغرب.</span><span data-l="en">The battle site and martyrs' cemetery. Go after Fajr or before Maghrib.</span><span data-l="ur">غزوہ کا مقام اور شہدائے احد کا قبرستان۔ فجر کے بعد یا مغرب سے پہلے جائیں۔</span><span data-l="fr">Le site de la bataille et le cimetière des martyrs. Allez-y après Fajr ou avant Maghrib.</span><span data-l="bn">যুদ্ধক্ষেত্র ও শহীদদের কবরস্থান। ফজরের পর বা মাগরিবের আগে যান।</span><span data-l="tr">Savaş alanı ve şehitler kabristanı. Sabah namazından sonra ya da akşamdan önce gidin.</span></div>
+<div class="place"><b>متحف دار المدينة · Dar Al Madinah</b><span data-l="ar">أفضل متحف لتاريخ المدينة والسيرة. مغلق يوم الجمعة.</span><span data-l="en">The best museum on Madinah's history and the Seerah. Closed on Fridays.</span><span data-l="ur">مدینہ کی تاریخ اور سیرت پر بہترین میوزیم۔ جمعہ کو بند۔</span><span data-l="fr">Le meilleur musée sur l'histoire de Médine et la Sîra. Fermé le vendredi.</span><span data-l="bn">মদিনার ইতিহাস ও সিরাত নিয়ে সেরা জাদুঘর। শুক্রবার বন্ধ।</span><span data-l="tr">Medine tarihi ve Siyer üzerine en iyi müze. Cuma günleri kapalı.</span></div>
+<div class="place"><b>متحف الصافية · As Safiyyah Museum</b><span data-l="ar">متحفين وحديقة ومطاعم في مكان واحد قرب الحرم.</span><span data-l="en">Two museums, a park and restaurants in one place near the Haram.</span><span data-l="ur">حرم کے قریب ایک ہی جگہ دو میوزیم، باغ اور ریسٹورنٹ۔</span><span data-l="fr">Deux musées, un parc et des restaurants au même endroit, près du Haram.</span><span data-l="bn">হারামের কাছে এক জায়গায় দুটি জাদুঘর, পার্ক ও রেস্তোরাঁ।</span><span data-l="tr">Harem'e yakın tek bir yerde iki müze, bir park ve restoranlar.</span></div>
+<div class="place"><b>حديقة الملك فهد · King Fahd Park</b><span data-l="ar">أكبر منتزه في المدينة، مساحات خضراء واسعة ومماشي وألعاب أطفال. مناسبة للعوائل بعد العصر.</span><span data-l="en">Madinah's largest park, with wide green lawns, walking paths and play areas. Great for families in the late afternoon.</span><span data-l="ur">مدینہ کا سب سے بڑا پارک، وسیع سبزہ زار، پیدل راستے اور بچوں کے کھیل کی جگہ۔ عصر کے بعد فیملی کے لیے بہترین۔</span><span data-l="fr">Le plus grand parc de Médine, avec pelouses, allées et aires de jeux. Idéal en famille en fin d'après-midi.</span><span data-l="bn">মদিনার সবচেয়ে বড় পার্ক, বিশাল সবুজ মাঠ, হাঁটার পথ ও খেলার জায়গা। বিকেলে পরিবারের জন্য দারুণ।</span><span data-l="tr">Medine'nin en büyük parkı; geniş çimenler, yürüyüş yolları ve oyun alanları. İkindiden sonra aileler için harika.</span></div>
+<div class="place"><b>حي المغيسلة · Al Mughaisilah</b><span data-l="ar">حي حيوي قريب من قباء، فيه مطاعم ومقاهي ومحلات كثيرة. حلو للعشاء والتمشية.</span><span data-l="en">A lively district near Quba with plenty of restaurants, cafés and shops. Nice for dinner and an evening stroll.</span><span data-l="ur">قباء کے قریب ایک رونق والا محلہ، بہت سے ریسٹورنٹ، کیفے اور دکانیں۔ رات کے کھانے اور چہل قدمی کے لیے اچھا۔</span><span data-l="fr">Un quartier animé près de Quba, plein de restaurants, cafés et boutiques. Parfait pour dîner et se promener le soir.</span><span data-l="bn">কুবার কাছে জমজমাট এলাকা, প্রচুর রেস্তোরাঁ, ক্যাফে ও দোকান। রাতের খাবার ও সন্ধ্যায় হাঁটার জন্য ভালো।</span><span data-l="tr">Kuba yakınında hareketli bir semt; bol restoran, kafe ve dükkân. Akşam yemeği ve yürüyüş için güzel.</span></div>
+<div class="place"><b>العالية مول · Al Aliyah Mall</b><span data-l="ar">مول للتسوق فيه محلات ومطاعم وترفيه للعائلة.</span><span data-l="en">A shopping mall with stores, restaurants and family entertainment.</span><span data-l="ur">خریداری کا مال، دکانیں، ریسٹورنٹ اور فیملی تفریح۔</span><span data-l="fr">Un centre commercial avec boutiques, restaurants et loisirs pour la famille.</span><span data-l="bn">শপিং মল, দোকান, রেস্তোরাঁ ও পরিবারের বিনোদন।</span><span data-l="tr">Mağazalar, restoranlar ve aile eğlencesi olan bir alışveriş merkezi.</span></div>
+</div>
+</section>
+<section id="faq">
+<h2><span data-l="ar">أسئلة شائعة</span><span data-l="en">Common questions</span><span data-l="ur">عام سوالات</span><span data-l="fr">Questions fréquentes</span><span data-l="bn">সাধারণ প্রশ্ন</span><span data-l="tr">Sık sorulan sorular</span></h2>
+<h3><span data-l="ar">وصلت متأخر بعد 2 الفجر؟</span><span data-l="en">Arriving after 2 AM?</span><span data-l="ur">رات 2 بجے کے بعد پہنچ رہے ہیں؟</span><span data-l="fr">Arrivée après 2h du matin ?</span><span data-l="bn">রাত ২টার পরে পৌঁছাবেন?</span><span data-l="tr">Gece 02:00'den sonra mı geliyorsunuz?</span></h3>
+<p data-l="ar">راسلنا قبل وصولك عشان نرتب لك.</p><p data-l="en">Message us before you arrive so we can arrange it.</p><p data-l="ur">آمد سے پہلے پیغام بھیجیں تاکہ ہم انتظام کر سکیں۔</p><p data-l="fr">Écrivez-nous avant d'arriver pour que nous organisions votre accueil.</p><p data-l="bn">আসার আগে মেসেজ করুন, আমরা ব্যবস্থা করে দেব।</p><p data-l="tr">Gelmeden önce bize yazın, ayarlayalım.</p>
+<h3><span data-l="ar">أبغى أدخل بدري؟</span><span data-l="en">Can I check in early?</span><span data-l="ur">جلدی چیک اِن کر سکتے ہیں؟</span><span data-l="fr">Arrivée anticipée possible ?</span><span data-l="bn">আগে চেক-ইন করা যাবে?</span><span data-l="tr">Erken giriş yapabilir miyim?</span></h3>
+<p data-l="ar">حسب جاهزية الوحدة. راسلنا يوم وصولك ونرد عليك.</p><p data-l="en">It depends on whether the unit is ready. Message us on your arrival day.</p><p data-l="ur">یہ اپارٹمنٹ کی تیاری پر منحصر ہے۔ آمد والے دن پیغام بھیجیں۔</p><p data-l="fr">Cela dépend si le logement est prêt. Écrivez-nous le jour de votre arrivée.</p><p data-l="bn">ঘর প্রস্তুত কিনা তার উপর নির্ভর করে। আসার দিন মেসেজ করুন।</p><p data-l="tr">Dairenin hazır olmasına bağlı. Geliş gününüzde mesaj atın.</p>
+<h3><span data-l="ar">الواي فاي ما يشتغل؟</span><span data-l="en">Wi‑Fi not working?</span><span data-l="ur">وائی فائی کام نہیں کر رہا؟</span><span data-l="fr">Le Wi‑Fi ne marche pas ?</span><span data-l="bn">ওয়াই-ফাই কাজ করছে না?</span><span data-l="tr">Wi‑Fi çalışmıyor mu?</span></h3>
+<p data-l="ar">تأكد إنك على شبكة <span class="wifi-name">OliveStudio_5G</span>، وإذا استمرت المشكلة راسلنا.</p><p data-l="en">Make sure you're on <span class="wifi-name">OliveStudio_5G</span>. If it still fails, message us.</p><p data-l="ur">یقینی بنائیں کہ آپ <span class="wifi-name">OliveStudio_5G</span> سے جڑے ہیں۔ پھر بھی مسئلہ ہو تو ہمیں پیغام بھیجیں۔</p><p data-l="fr">Vérifiez que vous êtes connecté à <span class="wifi-name">OliveStudio_5G</span>. Si cela ne marche toujours pas, écrivez-nous.</p><p data-l="bn">নিশ্চিত হোন আপনি <span class="wifi-name">OliveStudio_5G</span>-এ সংযুক্ত। তারপরও সমস্যা হলে আমাদের মেসেজ করুন।</p><p data-l="tr"><span class="wifi-name">OliveStudio_5G</span> ağına bağlı olduğunuzdan emin olun. Yine olmazsa bize yazın.</p>
+</section>
+</main>
+<footer class="wrap">
+<p data-l="ar">لأي شي تحتاجه، راسلنا عبر تطبيق Airbnb أو Booking. نتمنى لك إقامة طيبة 🌴</p>
+<p data-l="en">For anything you need, message us through the Airbnb or Booking app. Enjoy your stay 🌴</p><p data-l="ur">کسی بھی ضرورت کے لیے Airbnb یا Booking ایپ کے ذریعے ہمیں پیغام بھیجیں۔ آپ کا قیام خوشگوار ہو 🌴</p><p data-l="fr">Pour toute demande, écrivez-nous via l'application Airbnb ou Booking. Bon séjour 🌴</p><p data-l="bn">যেকোনো প্রয়োজনে Airbnb বা Booking অ্যাপে আমাদের মেসেজ করুন। আপনার থাকা আনন্দময় হোক 🌴</p><p data-l="tr">Her türlü ihtiyacınız için Airbnb ya da Booking uygulamasından bize yazın. İyi konaklamalar 🌴</p>
+</footer>
+<script>
+(function(){try{
+  function v(n){return (typeof window[n]==="string")?window[n].trim():""}
+  var LAB={gate:{ar:"رمز بوابة المدخل",en:"Entrance gate code",ur:"داخلی دروازے کا کوڈ",fr:"Code du portail",bn:"প্রবেশ গেটের কোড",tr:"Giriş kapısı kodu"},
+    door:{ar:"رمز باب الشقة",en:"Apartment door code",ur:"اپارٹمنٹ کے دروازے کا کوڈ",fr:"Code de la porte de l'appartement",bn:"অ্যাপার্টমেন্টের দরজার কোড",tr:"Daire kapısı kodu"},
+    lock:{ar:"رمز القفل الذكي",en:"Smart lock code",ur:"اسمارٹ لاک کا کوڈ",fr:"Code de la serrure",bn:"স্মার্ট লকের কোড",tr:"Akıllı kilit kodu"}};
+  var VARS={"lock": "LOCK_CODE"};
+  var all=true;
+  Object.keys(VARS).forEach(function(k){
+    var val=v(VARS[k]); if(!val){all=false;return}
+    document.querySelectorAll('.code-pill[data-code="'+k+'"]').forEach(function(p){
+      var l=p.getAttribute('data-lang');p.innerHTML='<span></span><b></b>';p.firstChild.textContent=(LAB[k][l]||LAB[k].en);p.lastChild.textContent=val+' #';p.hidden=false;});
+  });
+  if(all)document.querySelectorAll('.codes-note').forEach(function(e){e.hidden=true});
+  var wn=v('WIFI_NAME'), wp=v('WIFI_PASSWORD');
+  document.querySelectorAll('.wifi-name').forEach(function(e){
+    if(wn){e.textContent=wn}else{var p=e.previousSibling;if(p&&p.nodeType===3)p.nodeValue=p.nodeValue.replace(/\s*·\s*$/,'');e.remove()}});
+  if(wp){document.getElementById('wifiPass').textContent=wp;document.getElementById('copyBtn').hidden=false}
+}catch(e){}})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, b=document.body, sel=document.getElementById('langSel');
+  var OK=['ar','en','ur','fr','bn','tr'];
+  window.curLang=function(){return b.getAttribute('data-lang')||'ar'};
+  function set(l){
+    if(OK.indexOf(l)<0)l='ar';
+    b.setAttribute('data-lang',l);
+    root.lang=l; root.dir=(l==='ar'||l==='ur')?'rtl':'ltr';
+    sel.value=l;
+    try{localStorage.setItem('hi-lang',l)}catch(e){}
+    document.dispatchEvent(new Event('langchange'));
+  }
+  var saved=null; try{saved=localStorage.getItem('hi-lang')}catch(e){}
+  if(!saved){var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ar').slice(0,2).toLowerCase();saved=OK.indexOf(n)>=0?n:(n==='hi'||n==='pa'?'ur':'en')}
+  set(saved);
+  sel.addEventListener('change',function(){set(sel.value)});
+  var COP={ar:'تم النسخ',en:'Copied',ur:'کاپی ہو گیا',fr:'Copié',bn:'কপি হয়েছে',tr:'Kopyalandı'};
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var t=document.getElementById('wifiPass'), c=this;
+    function done(){var o=c.innerHTML;c.textContent=COP[curLang()]||COP.en;setTimeout(function(){c.innerHTML=o},1500)}
+    function sel2(){var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+    try{navigator.clipboard.writeText(t.textContent).then(done,sel2)}catch(e){sel2()}
+  });
+})();
+/* Lightbox: tap a photo to view it full size, X / backdrop / Esc to close */
+(function(){
+  var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  lb.innerHTML='<button class="lb-x" type="button" aria-label="إغلاق">✕</button><img alt="">';
+  document.body.appendChild(lb);
+  var big=lb.querySelector('img'), x=lb.querySelector('.lb-x'), last=null;
+  function open(src,alt,from){big.src=src;big.alt=alt||'';lb.hidden=false;document.body.classList.add('lb-open');last=from;x.focus()}
+  function close(){lb.hidden=true;document.body.classList.remove('lb-open');big.removeAttribute('src');if(last)last.focus()}
+  document.querySelectorAll('ol.steps.photo img, .strip img').forEach(function(im){
+    im.tabIndex=0;im.setAttribute('role','button');
+    im.addEventListener('click',function(){open(im.src,im.alt,im)});
+    im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im.src,im.alt,im)}});
+  });
+  x.addEventListener('click',close);
+  lb.addEventListener('click',function(e){if(e.target===lb)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+
+/* Prayer times for Madinah, Umm al-Qura style: Fajr 18.5°, Asr shadow 1, Isha = Maghrib + 90 min */
+(function(){
+  var LAT=24.4672, LNG=39.6111, TZ=3, R=Math.PI/180;
+  function times(y,m,d){
+    var a=Math.floor((14-m)/12), yy=y+4800-a, mm=m+12*a-3;
+    var jd=d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;
+    var D=jd-2451545.0;
+    var g=(357.529+0.98560028*D)*R, q=280.459+0.98564736*D;
+    var L=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*R, e=(23.439-0.00000036*D)*R;
+    var RA=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L))/R/15;
+    var dec=Math.asin(Math.sin(e)*Math.sin(L));
+    var eqt=q/15-RA; eqt=eqt-24*Math.round(eqt/24);
+    var noon=12+TZ-LNG/15-eqt, lat=LAT*R;
+    function T(alt){return Math.acos((Math.sin(alt)-Math.sin(dec)*Math.sin(lat))/(Math.cos(dec)*Math.cos(lat)))/R/15}
+    var asrAlt=Math.atan(1/(1+Math.tan(Math.abs(lat-dec))));
+    var mag=noon+T(-0.833*R);
+    return {fajr:noon-T(-18.5*R),sunrise:noon-T(-0.833*R),dhuhr:noon+2/60,asr:noon+T(asrAlt),maghrib:mag,isha:mag+1.5};
+  }
+  var NM={ar:['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'],en:['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'],ur:['فجر','طلوعِ آفتاب','ظہر','عصر','مغرب','عشاء'],fr:['Fajr','Lever du soleil','Dhuhr','Asr','Maghrib','Isha'],bn:['ফজর','সূর্যোদয়','যোহর','আসর','মাগরিব','এশা'],tr:['Sabah','Güneş','Öğle','İkindi','Akşam','Yatsı']};
+  var KEYS=['fajr','sunrise','dhuhr','asr','maghrib','isha'];
+  var NEXT={ar:'الصلاة القادمة: ',en:'Next prayer: ',ur:'اگلی نماز: ',fr:'Prochaine prière : ',bn:'পরবর্তী নামাজ: ',tr:'Sıradaki namaz: '};
+  function nm(k,l){return (NM[l]||NM.en)[KEYS.indexOf(k)]}
+  function fmt(h,l){var t=Math.round(h*60),H=Math.floor(t/60)%24,M=t%60,pm=H>=12,h12=H%12||12,mm=(M<10?'0':'')+M;
+    if(l==='fr'||l==='tr')return (H<10?'0':'')+H+':'+mm;
+    return h12+':'+mm+' '+(l==='ar'?(pm?'م':'ص'):(pm?'PM':'AM'))}
+  function render(){
+    var now=new Date(Date.now()+TZ*3600000), en=window.curLang?curLang():'ar';
+    var t=times(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate());
+    var cur=now.getUTCHours()+now.getUTCMinutes()/60, next=null, box=document.getElementById('prayers');
+    if(!box)return; box.innerHTML='';
+    Object.keys(t).forEach(function(k){
+      if(next===null&&k!=='sunrise'&&t[k]>cur)next=k;
+      var el=document.createElement('div');el.className='pr';el.dataset.k=k;
+      el.innerHTML='<small>'+nm(k,en)+'</small><b>'+fmt(t[k],en)+'</b>';box.appendChild(el);
+    });
+    var nx=next||'fajr', tm=next?t[next]:times(now.getUTCFullYear(),now.getUTCMonth()+1,now.getUTCDate()+1).fajr;
+    var hit=box.querySelector('[data-k="'+nx+'"]'); if(hit&&next)hit.classList.add('now');
+    var chip=document.getElementById('nextPrayer');
+    chip.querySelector('span').textContent=(NEXT[en]||NEXT.en)+nm(nx,en)+' '+fmt(tm,en);
+    chip.hidden=false;
+  }
+  render();
+  document.addEventListener('langchange',render);
+  setInterval(render,60000);
+})();
+
+</script>
+</body></html>
